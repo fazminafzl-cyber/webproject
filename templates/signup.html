@@ -1,0 +1,102 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .container {
+            background: white;
+            width: 350px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .container input[type="text"],
+        .container input[type="email"],
+        .container input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .container button {
+            background-color: #00a2e8;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .header {
+            background-color: #00a2e8;
+            padding: 15px;
+            text-align: center;
+            font-size: 28px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .container button:hover {
+            background-color: #0077b3;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .login-link a {
+            color: #00a2e8;
+            text-decoration: none;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body> -->
+ {% extends 'base.html' %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="w-50 bg-light p-5 rounded shadow">
+
+   <div class="header text-center mb-4" >Registration</div>
+
+    <!-- Registration Form -->
+    <div class="container bg-light" >
+        {% for message in messages %}
+        <h5>
+            <div class="alert alert-danger mt-5" style="width: 50%;">
+                {{ message }}
+            </div>
+        </h5>
+        {% endfor %}
+    </div>
+
+    <div class="container bg-light" >
+        <form  class="form pt-5 pb-5"  method="post" action="{% url 'usercreate' %}">
+            {% csrf_token %}
+            <input type="text" name="first_name" class="form-control" placeholder="First Name" ><br><br>
+            <input type="text" name="last_name" class="form-control" placeholder="Last Name" ><br><br>
+            <input type="text" name="username" class="form-control" placeholder="Username" ><br><br>
+            <input type="email" name="email" class="form-control" placeholder="Email" ><br><br>
+            <input type="password" name="password" class="form-control" placeholder="Strong Password" ><br><br>
+            <input type="password"name="cpassword" class="form-control" placeholder="Confirm Password"><br><br>
+            <button type="submit">Sign Up</button>
+        </form>
+        <div class="login-link">
+            Already a member? <a href="#">Login</a>
+        </div>
+    </div>
+    </div>
+</div>
+    
+{% endblock %}
+<!-- </body>
+</html> -->

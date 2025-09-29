@@ -1,0 +1,98 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #eabec2; /* Light pink background */
+      font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+      width: 350px;
+      margin: 100px auto;
+      background-color: white;
+      padding: 30px 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .login-container h2 {
+      text-align: center;
+      color: #007BFF; /* Blue heading */
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.9em;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #f0f7ff; /* Light blue background */
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #42a5f5;
+      background: transparent;
+      color: #42a5f5;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #42a5f5;
+      color: white;
+    }
+  </style>
+</head>
+<body> -->
+
+    {% extends 'base.html' %}
+{% block content %}
+
+<div class="container bg-light" >
+        {% for message in messages %}
+        <h5>
+            <div class="alert alert-danger mt-5" style="width: 50%;">
+                {{ message }}
+            </div>
+        </h5>
+        {% endfor %}
+    </div>
+
+    
+
+  <div class="login-container">
+    <h2>Log In</h2>
+    <form method="post" action="{% url 'login1' %}">
+        {% csrf_token %}
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter your username" ><br><br>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" ><br><br>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+  </div>
+
+
+
+{% endblock %}

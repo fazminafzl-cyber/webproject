@@ -1,0 +1,55 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: Arial, sans-serif;
+      background-color: #f9fdfc;
+      text-align: center;
+    }
+
+    
+
+    .logout-button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 16px;
+      background-color: #2d9999; /* Teal button */
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logout-button:hover {
+      background-color: #267c7c;
+    }
+  </style>
+</head>
+<body> -->
+    {% extends 'base.html' %}
+{% block content %}
+
+<div class="container bg-light" >
+        {% for message in messages %}
+        <h5>
+            <div class="alert alert-danger mt-5" style="width: 50%;">
+                {{ message }}
+            </div>
+        </h5>
+        {% endfor %}
+    </div>
+    <br>
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button  class="logout-button btn btn-primary" >*LOG OUT*</button>
+    {% endblock %}
+<!-- </body>
+</html> -->
